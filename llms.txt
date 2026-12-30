@@ -1,0 +1,29 @@
+# openAudits
+
+> Checklists, audits and signed PDF reports for the sites of one company. Audits are done on a phone, also with no signal, and set up in a browser. One Go program with one SQLite file, on your own computer or server.
+
+- The program is called `audit`, the source is under the MIT licence. The built program contains a reader of HEIC photos under the AGPL.
+- The server is Go with plain SQL. The client is React and TypeScript, built into the program.
+- Building needs Go 1.27.5, Node.js 26 and pnpm 10.32.0. Making PDFs needs Chrome or Chromium.
+- Start with sample data: `make setup`, `make build`, `./bin/audit serve`, then <http://127.0.0.1:8080>.
+- Check a change: `make check`, `make test`, `make build`.
+
+## Documentation
+
+- [README](README.md): what it does, quick start, what is left out, status and licence
+- [Running it](docs/running.md): settings, email, photo storage, backup, restore, update, a server with https
+- [Architecture](docs/architecture.md): packages, the way of an answer to the report, offline, permissions, jobs, database
+- [For coding agents](AGENTS.md): commands, map of the code, rules that are not obvious, tests, style
+
+## Source
+
+- [API routes](internal/httpapi/routes.go): every address of the API and who may call it
+- [Shared shapes](internal/model): the Go structs that the types of the client are made from
+- [Migrations](migrations): the tables of the database
+- [Shared cases](testdata): rules that exist in Go and in TypeScript, as JSON
+- [Outbox](web/src/store/outbox.ts): how the phone sends what was done with no signal
+- [Commands](Makefile): every `make` target
+
+## Optional
+
+- [Licences](LICENCES.md): every package in the program, with version and licence
