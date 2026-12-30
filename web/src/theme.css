@@ -1,0 +1,149 @@
+@import '@fontsource/public-sans/latin-400.css';
+@import '@fontsource/public-sans/latin-500.css';
+@import '@fontsource/public-sans/latin-600.css';
+@import '@fontsource/public-sans/latin-ext-400.css';
+@import '@fontsource/public-sans/latin-ext-500.css';
+@import '@fontsource/public-sans/latin-ext-600.css';
+@import 'tailwindcss' source('./');
+
+/* All colours, sizes and spaces. Tailwind's own values are cleared, so a class outside this list does nothing. */
+@theme static {
+  --*: initial;
+
+  --spacing: 4px;
+  /* In rem, so that text set larger in the browser gets the layout of a smaller screen. */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --font-sans: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  --default-font-family: var(--font-sans);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-section: 1.0625rem;
+  --text-section--line-height: 1.5rem;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title-web: 1.625rem;
+  --text-title-web--line-height: 2rem;
+  --text-score: 1.75rem;
+  --text-score--line-height: 2rem;
+
+  --color-ink: #1b2430;
+  --color-secondary: #56606e;
+  --color-control: #848e9a;
+  --color-hairline: #dde1e6;
+  --color-ground: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-disabled: #ebedf0;
+  /* Behind a photo. */
+  --color-photo: #e6e9ec;
+  /* The bars that others are compared with. */
+  --color-before: #b4bcc5;
+
+  --color-pass: #2e6b4f;
+  --color-pass-tint: #edf3f0;
+  --color-fail: #a8322a;
+  --color-fail-tint: #f9efee;
+  --color-warning: #7a5200;
+  --color-warning-tint: #f7f3eb;
+  --color-blue: #2f5d8c;
+  --color-na: #56606e;
+  --color-na-tint: #f0f1f3;
+
+  /* theme.ts sets these five from the company's brand colour. */
+  --color-brand: #1f3a5f;
+  --color-on-brand: #ffffff;
+  --color-link: #1f3a5f;
+  --color-tint: #e9ebef;
+  --color-edge: #1f3a5f;
+
+  --radius-mark: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  ::placeholder {
+    color: var(--color-secondary);
+    opacity: 1;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+/* Fields that stand next to each other, or below each other where large text leaves too little room. */
+@utility side-by-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  align-items: start;
+}
+
+/* The report on paper. Its footer is in Print.tsx, because only the page knows the names in it. */
+@page {
+  size: A4;
+  margin: 16mm;
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  color: var(--color-secondary);
+}
+
+@media print {
+  html {
+    font-size: 81.25%;
+  }
+  body {
+    background: none;
+  }
+  /* A page of the web app: only what there is to read, and no box that hides a part of it. */
+  .web-page {
+    :is(button, select, label, input, nav, [role='group']) {
+      display: none;
+    }
+    [role='region'] {
+      overflow: visible;
+    }
+    :is(tr, li, [role='row']) {
+      break-inside: avoid;
+    }
+    h2 {
+      break-after: avoid;
+    }
+  }
+}
+
+/* On a phone with large text there is no room for much of a name on one line, so it goes on below. The tiles of photos stay
+   as high as the others. */
+@media screen and (max-width: 18rem) {
+  .truncate:not(button *, h2 *) {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [class*='line-clamp-']:not(button *) {
+    -webkit-line-clamp: none;
+  }
+}
