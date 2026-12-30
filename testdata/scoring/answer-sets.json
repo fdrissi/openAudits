@@ -1,0 +1,43 @@
+[
+  {
+    "content": {"sections": [
+      {"id": "s1", "groups": [
+        {"questions": [
+          {"id": "q1", "type": "list", "active": true, "weight": 3, "answers": [{"id": "good", "name": "Compliant", "score": 100}, {"id": "low", "name": "Low", "score": 60, "countsAsFailed": true}, {"id": "high", "name": "High", "score": 0, "failsAudit": true}, {"id": "bad", "name": "Bad, not scored", "score": null, "countsAsFailed": true}]},
+          {"id": "q2", "type": "radio", "active": true, "weight": 1, "answers": [{"id": "good", "name": "Compliant", "score": 100}, {"id": "low", "name": "Low", "score": 60, "countsAsFailed": true}, {"id": "high", "name": "High", "score": 0, "failsAudit": true}, {"id": "bad", "name": "Bad, not scored", "score": null, "countsAsFailed": true}]},
+          {"id": "q3", "type": "checkbox", "active": true, "weight": 1, "answers": [{"id": "good", "name": "Compliant", "score": 100}, {"id": "low", "name": "Low", "score": 60, "countsAsFailed": true}, {"id": "high", "name": "High", "score": 0, "failsAudit": true}, {"id": "bad", "name": "Bad, not scored", "score": null, "countsAsFailed": true}]}
+        ]}
+      ]}
+    ]},
+    "cases": [
+      {
+        "name": "a failing answer can still have a score",
+        "answers": {"q1": "low", "q2": "good", "q3": "good"},
+        "want": {"score": 76, "result": "passed", "passed": 2, "failed": 1, "notApplicable": 0, "unanswered": 0, "critical": [], "sections": [
+          {"id": "s1", "score": 76, "result": "passed", "passed": 2, "failed": 1, "notApplicable": 0, "unanswered": 0, "critical": []}
+        ]}
+      },
+      {
+        "name": "a failing answer with no score is failed, not N/A",
+        "answers": {"q1": "bad", "q2": "good", "q3": "good"},
+        "want": {"score": 100, "result": "passed", "passed": 2, "failed": 1, "notApplicable": 0, "unanswered": 0, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 2, "failed": 1, "notApplicable": 0, "unanswered": 0, "critical": []}
+        ]}
+      },
+      {
+        "name": "an answer that fails the audit is a failed answer",
+        "answers": {"q1": "good", "q2": "high"},
+        "want": {"score": 75, "result": "failed", "passed": 1, "failed": 1, "notApplicable": 0, "unanswered": 1, "critical": ["q2"], "sections": [
+          {"id": "s1", "score": 75, "result": "failed", "passed": 1, "failed": 1, "notApplicable": 0, "unanswered": 1, "critical": ["q2"]}
+        ]}
+      },
+      {
+        "name": "an audit with only a failing answer that has no score",
+        "answers": {"q1": "bad"},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 2, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 2, "critical": []}
+        ]}
+      }
+    ]
+  }
+]

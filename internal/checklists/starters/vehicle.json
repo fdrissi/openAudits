@@ -1,0 +1,52 @@
+{
+  "name": "Vehicle check",
+  "about": "For a car or a van, before the first trip of the day.",
+  "sections": [
+    {
+      "name": "The vehicle",
+      "questions": [
+        {"text": "What is the number plate?", "type": "text"},
+        {"text": "What does the mileage counter show?", "type": "number", "min": 0}
+      ]
+    },
+    {
+      "name": "Outside",
+      "questions": [
+        {"text": "Do all tyres have enough tread and air?", "critical": true, "photo": true, "comment": true, "help": "Look at the inner side of each tyre, too, and for cuts and bulges."},
+        {"text": "Do all lights work?", "comment": true, "help": "Headlights, brake lights, indicators and reversing light. Ask somebody to look while you press the brake.", "action": "Replace the bulb before the vehicle is used in the dark."},
+        {"text": "Are mirrors and windows clean and whole?", "photo": true},
+        {"text": "Do the wipers work, and is there water for them?"},
+        {"text": "Are the number plates clean and easy to read?"},
+        {"text": "Is the ground under the vehicle dry, with no oil or water from it?", "photo": true, "comment": true},
+        {"text": "Is the bodywork free of new damage?", "photo": true, "comment": true}
+      ]
+    },
+    {
+      "name": "Inside",
+      "questions": [
+        {"text": "Do the brakes feel firm?", "critical": true, "comment": true},
+        {"text": "Does every seat belt lock and let go?", "comment": true},
+        {"text": "Are all warning lights off once the engine runs?"},
+        {"text": "Which warning light stays on?", "type": "text", "onlyIf": {"question": "Are all warning lights off once the engine runs?", "is": true, "answer": "Fail"}},
+        {"text": "Does the horn work?"},
+        {"text": "Is there enough fuel or charge for the trip?"},
+        {"text": "Is the cab clean, with nothing loose near the pedals?"}
+      ]
+    },
+    {
+      "name": "Load and equipment",
+      "questions": [
+        {"text": "Is the load tied down and within the weight limit?", "photo": true},
+        {"text": "Do all doors close and lock?"},
+        {"text": "Are the first aid box, the warning triangle and the vest in the vehicle?", "comment": true}
+      ]
+    },
+    {
+      "name": "Ready to go",
+      "questions": [
+        {"text": "Is the vehicle safe to drive?", "answers": "yes", "comment": true, "action": "Do not drive the vehicle. Tell the manager and get it repaired."},
+        {"text": "Is there anything else to note?", "type": "text", "optional": true}
+      ]
+    }
+  ]
+}

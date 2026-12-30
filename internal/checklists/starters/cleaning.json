@@ -1,0 +1,58 @@
+{
+  "name": "Cleaning",
+  "about": "For checking the cleaning of offices, shops and shared buildings.",
+  "sections": [
+    {
+      "name": "Entrance",
+      "questions": [
+        {"text": "Are the doors, the glass and the handles clean?", "photo": true},
+        {"text": "Is the entrance mat clean, dry and flat?", "comment": true},
+        {"text": "Is the way in free of litter?"}
+      ]
+    },
+    {
+      "name": "Rooms and corridors",
+      "questions": [
+        {"text": "Are floors clean, also in the corners and under furniture?", "photo": true, "comment": true},
+        {"text": "Are desks, tables and shelves free of dust?"},
+        {"text": "Are handles, switches and rails wiped?"},
+        {"text": "Are bins emptied, with a new bag in them?"},
+        {"text": "Are walls and doors free of marks?", "photo": true},
+        {"text": "Are the insides of the windows clean?"}
+      ]
+    },
+    {
+      "name": "Toilets",
+      "questions": [
+        {"text": "Are toilets, basins and taps clean?", "photo": true, "action": "Clean the toilets again now and check them before you leave."},
+        {"text": "Are soap, paper and towels filled up?"},
+        {"text": "Are the floors dry, or is there a sign that they are wet?", "comment": true},
+        {"text": "Is the cleaning sheet on the door signed today?"}
+      ]
+    },
+    {
+      "name": "Kitchen",
+      "questions": [
+        {"text": "Are the sink, the worktops and the table clean?"},
+        {"text": "Is the fridge clean and free of old food?", "comment": true},
+        {"text": "Are the microwave and the coffee machine clean?"}
+      ]
+    },
+    {
+      "name": "Cleaning cupboard",
+      "questions": [
+        {"text": "Are cleaning products labelled and shut away?", "critical": true, "photo": true, "comment": true, "help": "Nothing stands in a bottle without a label, and children cannot reach it.", "action": "Label the products and lock them away now."},
+        {"text": "Are there separate cloths for toilets and for kitchens?"},
+        {"text": "Are mops and cloths clean and hung up to dry?"},
+        {"text": "Are there gloves for the people who clean?"}
+      ]
+    },
+    {
+      "name": "All together",
+      "questions": [
+        {"text": "How clean is the building as a whole?", "answers": "five", "comment": true, "help": "1 is dirty and 5 is very clean."},
+        {"text": "What should be done before the next check?", "type": "text", "optional": true}
+      ]
+    }
+  ]
+}

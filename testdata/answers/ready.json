@@ -1,0 +1,105 @@
+{
+  "colours": [
+    {"value": "#2E6B4F", "label": "Green"},
+    {"value": "#2F5D8C", "label": "Blue"},
+    {"value": "#7A5200", "label": "Amber"},
+    {"value": "#A8322A", "label": "Red"},
+    {"value": "#56606E", "label": "Grey"}
+  ],
+  "types": [
+    {"value": "buttons", "label": "Buttons"},
+    {"value": "list", "label": "List"},
+    {"value": "radio", "label": "Radio buttons"},
+    {"value": "checkbox", "label": "Checkbox"},
+    {"value": "text", "label": "Text"},
+    {"value": "number", "label": "Number"},
+    {"value": "temperature", "label": "Temperature"},
+    {"value": "date", "label": "Date"},
+    {"value": "datetime", "label": "Date and time"},
+    {"value": "photo", "label": "Photo"},
+    {"value": "signature", "label": "Signature"}
+  ],
+  "sets": [
+    {
+      "value": "pass", "label": "Pass, Fail, N/A",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "Pass", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "Fail", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "3", "name": "N/A", "score": null, "colour": "#56606E", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "yesna", "label": "Yes, No, N/A",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "Yes", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "No", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "3", "name": "N/A", "score": null, "colour": "#56606E", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "yes", "label": "Yes, No",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "Yes", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "No", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "level", "label": "Compliant, Low, Medium, High",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["4"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "Compliant", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "Low", "score": 70, "colour": "#7A5200", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "3", "name": "Medium", "score": 40, "colour": "#7A5200", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "4", "name": "High", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "five", "label": "1 to 5",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["1", "2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "1", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "2", "score": 25, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "3", "name": "3", "score": 50, "colour": "#7A5200", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "4", "name": "4", "score": 75, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "5", "name": "5", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "ten", "label": "5 to 10",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["1", "2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "5", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "6", "score": 20, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "3", "name": "7", "score": 40, "colour": "#7A5200", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "4", "name": "8", "score": 60, "colour": "#7A5200", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "5", "name": "9", "score": 80, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "6", "name": "10", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    },
+    {
+      "value": "tick", "label": "",
+      "question": {
+        "id": "0", "text": "", "type": "buttons", "required": true, "active": true, "weight": 1, "colour": "", "help": "", "picture": "", "defaultAnswer": "", "defaultComment": "", "critical": false, "min": null, "max": null, "unit": "", "action": {"on": false, "required": false, "answerIds": ["2"], "defaultFixer": "", "defaultText": ""}, "tags": [], "links": [], "emailOnFail": "",
+        "answers": [
+          {"id": "1", "name": "Ticked", "score": 100, "colour": "#2E6B4F", "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false},
+          {"id": "2", "name": "Not ticked", "score": 0, "colour": "#A8322A", "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}
+        ]
+      }
+    }
+  ]
+}

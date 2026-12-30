@@ -1,0 +1,53 @@
+{
+  "name": "Food safety",
+  "about": "For a café, a restaurant or a shop that stores and prepares food.",
+  "sections": [
+    {
+      "name": "Fridges and storage",
+      "questions": [
+        {"text": "What is the temperature of the warmest fridge?", "type": "temperature", "max": 5, "unit": "°C", "help": "Read it near the door, where it is warmest. Change the limit if another one applies to you."},
+        {"text": "What is the temperature of the warmest freezer?", "type": "temperature", "max": -18, "unit": "°C", "optional": true, "help": "Leave it empty when there is no freezer."},
+        {"text": "Is raw food kept apart from food that is ready to eat?", "critical": true, "comment": true, "help": "Raw meat and fish go on the lowest shelf, so that nothing drips on other food."},
+        {"text": "Is all food within its use-by date?", "answers": "yesna", "photo": true, "action": "Throw away the food that is out of date and check the rest of the shelf."},
+        {"text": "Is opened food covered and marked with the day it was opened?", "comment": true},
+        {"text": "Is food stored on clean shelves and off the floor?"}
+      ]
+    },
+    {
+      "name": "Preparing food",
+      "questions": [
+        {"text": "Is there hot water, soap and a clean way to dry hands at the hand wash basin?", "photo": true, "action": "Fill up the hand wash basin and check that the water is hot."},
+        {"text": "Do people wash their hands before they touch food?", "comment": true, "help": "Watch for a few minutes, also after somebody handles raw food or rubbish."},
+        {"text": "Are boards, knives and worktops clean and whole?", "photo": true},
+        {"text": "Are there separate boards and knives for raw food and for food that is ready to eat?"},
+        {"text": "Is cooked food hot all the way through?", "critical": true, "comment": true, "help": "Check the thickest part of one dish with a clean probe."},
+        {"text": "What did the probe show?", "type": "temperature", "min": 75, "unit": "°C", "help": "Change the limit if another one applies to you.", "onlyIf": {"question": "Is cooked food hot all the way through?", "is": false, "answer": "N/A"}}
+      ]
+    },
+    {
+      "name": "Allergens",
+      "questions": [
+        {"text": "Does the list of allergens match the menu of today?", "comment": true, "action": "Bring the list of allergens up to date before the next order."},
+        {"text": "Can the staff on shift say which allergens are in a dish?", "comment": true, "help": "Ask one person about one dish and compare the answer with the list."}
+      ]
+    },
+    {
+      "name": "Cleaning and pests",
+      "questions": [
+        {"text": "Are floors, walls and drains clean?", "photo": true},
+        {"text": "Are bins emptied and their lids closed?"},
+        {"text": "Is the kitchen free of signs of mice, rats and insects?", "photo": true, "comment": true, "help": "Look behind fridges, under sinks and along the walls."},
+        {"text": "Has somebody called pest control?", "answers": "yes", "action": "Call pest control and tell the manager.", "onlyIf": {"question": "Is the kitchen free of signs of mice, rats and insects?", "is": true, "answer": "Fail"}},
+        {"text": "Was the cleaning list filled in yesterday?"}
+      ]
+    },
+    {
+      "name": "People",
+      "questions": [
+        {"text": "Do the people who handle food wear clean work clothes?"},
+        {"text": "Is everybody who handles food well today?", "comment": true, "help": "Somebody with a stomach illness should not work with food. Do not write down names or details of an illness."},
+        {"text": "Is there anything else to note?", "type": "text", "optional": true}
+      ]
+    }
+  ]
+}

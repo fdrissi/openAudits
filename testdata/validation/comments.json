@@ -1,0 +1,19 @@
+[
+  {
+    "content": {"sections": [{"id": "s", "groups": [{"id": "g", "questions": [
+      {"id": "one", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": true, "photoRequired": true, "failsAudit": false}, {"id": "poor", "score": 50, "countsAsFailed": false, "commentRequired": true, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "two", "type": "list", "required": false, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": true, "photoRequired": true, "failsAudit": false}, {"id": "poor", "score": 50, "countsAsFailed": false, "commentRequired": true, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}}
+    ]}]}]},
+    "cases": [
+      {"name": "an answer that asks for a comment and a photo", "answers": {"one": {"value": "fail", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "one", "need": "comment"}, {"questionId": "one", "need": "photo"}]},
+      {"name": "a comment of blanks is no comment", "answers": {"one": {"value": "poor", "comment": " \n"}}, "actions": [], "photos": [], "want": [{"questionId": "one", "need": "comment"}]},
+      {"name": "with the comment, only the photo is left", "answers": {"one": {"value": "fail", "comment": "The seal is torn"}}, "actions": [], "photos": [], "want": [{"questionId": "one", "need": "photo"}]},
+      {"name": "with the comment and a photo, nothing is left", "answers": {"one": {"value": "fail", "comment": "The seal is torn"}}, "actions": [], "photos": ["one"], "want": []},
+      {"name": "a photo of another question does not count", "answers": {"one": {"value": "fail", "comment": "The seal is torn"}}, "actions": [], "photos": ["two"], "want": [{"questionId": "one", "need": "photo"}]},
+      {"name": "a photo does not take the place of the comment", "answers": {"one": {"value": "fail", "comment": ""}}, "actions": [], "photos": ["one"], "want": [{"questionId": "one", "need": "comment"}]},
+      {"name": "a photo is not an answer", "answers": {}, "actions": [], "photos": ["one"], "want": [{"questionId": "one", "need": "answer"}]},
+      {"name": "a question that may be left out still asks after an answer", "answers": {"one": {"value": "pass", "comment": ""}, "two": {"value": "poor", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "two", "need": "comment"}]},
+      {"name": "other answers ask for nothing", "answers": {"one": {"value": "pass", "comment": ""}, "two": {"value": "na", "comment": ""}}, "actions": [], "photos": [], "want": []}
+    ]
+  }
+]

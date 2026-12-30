@@ -1,0 +1,30 @@
+{
+  "moments": [
+    {"name": "a winter day in London", "day": "2027-01-19", "clock": "15:00", "timeZone": "Europe/London", "want": "2027-01-19T15:00:00Z"},
+    {"name": "a summer day in London", "day": "2027-07-19", "clock": "15:00", "timeZone": "Europe/London", "want": "2027-07-19T14:00:00Z"},
+    {"name": "a winter day in Paris", "day": "2027-01-19", "clock": "15:00", "timeZone": "Europe/Paris", "want": "2027-01-19T14:00:00Z"},
+    {"name": "London, the day before the clocks go forward", "day": "2027-03-27", "clock": "15:00", "timeZone": "Europe/London", "want": "2027-03-27T15:00:00Z"},
+    {"name": "London, after the clocks went forward that day", "day": "2027-03-28", "clock": "15:00", "timeZone": "Europe/London", "want": "2027-03-28T14:00:00Z"},
+    {"name": "London, the last minute before the clocks go forward", "day": "2027-03-28", "clock": "00:59", "timeZone": "Europe/London", "want": "2027-03-28T00:59:00Z"},
+    {"name": "London, a time that is not there moves to 02:00", "day": "2027-03-28", "clock": "01:30", "timeZone": "Europe/London", "want": "2027-03-28T01:00:00Z"},
+    {"name": "London, the first time that is not there", "day": "2027-03-28", "clock": "01:00", "timeZone": "Europe/London", "want": "2027-03-28T01:00:00Z"},
+    {"name": "Paris, a time that is not there moves to 03:00", "day": "2027-03-28", "clock": "02:30", "timeZone": "Europe/Paris", "want": "2027-03-28T01:00:00Z"},
+    {"name": "Paris, the first time after the clocks went forward", "day": "2027-03-28", "clock": "03:00", "timeZone": "Europe/Paris", "want": "2027-03-28T01:00:00Z"},
+    {"name": "London, the day the clocks go back", "day": "2027-10-31", "clock": "15:00", "timeZone": "Europe/London", "want": "2027-10-31T15:00:00Z"},
+    {"name": "London, the first of a time that comes twice", "day": "2027-10-31", "clock": "01:30", "timeZone": "Europe/London", "want": "2027-10-31T00:30:00Z"},
+    {"name": "Paris, the first of a time that comes twice", "day": "2027-10-31", "clock": "02:30", "timeZone": "Europe/Paris", "want": "2027-10-31T00:30:00Z"},
+    {"name": "Paris, just before the time that comes twice", "day": "2027-10-31", "clock": "01:59", "timeZone": "Europe/Paris", "want": "2027-10-30T23:59:00Z"},
+    {"name": "Paris, just after the time that comes twice", "day": "2027-10-31", "clock": "03:00", "timeZone": "Europe/Paris", "want": "2027-10-31T02:00:00Z"},
+    {"name": "New York, a time that is not there", "day": "2027-03-14", "clock": "02:15", "timeZone": "America/New_York", "want": "2027-03-14T07:00:00Z"},
+    {"name": "Auckland in its summer", "day": "2027-01-19", "clock": "09:00", "timeZone": "Pacific/Auckland", "want": "2027-01-18T20:00:00Z"},
+    {"name": "east of Auckland, the day begins 14 hours before UTC", "day": "2027-01-19", "clock": "00:00", "timeZone": "Pacific/Kiritimati", "want": "2027-01-18T10:00:00Z"},
+    {"name": "Chatham, 13 hours and 45 minutes ahead", "day": "2027-01-19", "clock": "15:00", "timeZone": "Pacific/Chatham", "want": "2027-01-19T01:15:00Z"},
+    {"name": "Honolulu", "day": "2027-01-19", "clock": "15:00", "timeZone": "Pacific/Honolulu", "want": "2027-01-20T01:00:00Z"},
+    {"name": "west of Honolulu, 11 hours behind UTC", "day": "2027-01-19", "clock": "23:59", "timeZone": "Pacific/Pago_Pago", "want": "2027-01-20T10:59:00Z"},
+    {"name": "Lord Howe, where the clocks change by half an hour", "day": "2027-10-03", "clock": "02:15", "timeZone": "Australia/Lord_Howe", "want": "2027-10-02T15:30:00Z"},
+    {"name": "Kathmandu, 5 hours and 45 minutes ahead", "day": "2027-01-19", "clock": "15:00", "timeZone": "Asia/Kathmandu", "want": "2027-01-19T09:15:00Z"},
+    {"name": "a day that a place left out", "day": "2011-12-30", "clock": "12:00", "timeZone": "Pacific/Apia", "want": "2011-12-30T10:00:00Z"},
+    {"name": "midnight where the clocks go forward at midnight", "day": "2027-09-05", "clock": "00:00", "timeZone": "America/Santiago", "want": "2027-09-05T04:00:00Z"},
+    {"name": "UTC", "day": "2027-01-19", "clock": "15:00", "timeZone": "UTC", "want": "2027-01-19T15:00:00Z"}
+  ]
+}

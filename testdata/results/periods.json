@@ -1,0 +1,26 @@
+{
+  "periods": [
+    {"name": "a week over new year, not over", "kind": "week", "today": "2026-12-31", "this": ["2026-12-28", "2026-12-31"], "before": ["2026-12-21", "2026-12-24"], "unfinished": true, "says": ["28 to 31 December 2026", "21 to 24 December 2026"]},
+    {"name": "a week over new year on its last day", "kind": "week", "today": "2027-01-03", "this": ["2026-12-28", "2027-01-03"], "before": ["2026-12-21", "2026-12-27"], "unfinished": false, "says": ["28 December 2026 to 3 January 2027", "21 to 27 December 2026"]},
+    {"name": "the first day of a week", "kind": "week", "today": "2027-01-04", "this": ["2027-01-04", "2027-01-04"], "before": ["2026-12-28", "2026-12-28"], "unfinished": true, "says": ["4 January 2027", "28 December 2026"]},
+    {"name": "a month that is not over", "kind": "month", "today": "2027-01-12", "this": ["2027-01-01", "2027-01-12"], "before": ["2026-12-01", "2026-12-12"], "unfinished": true, "says": ["1 to 12 January 2027", "1 to 12 December 2026"]},
+    {"name": "the last day of a month is all of it", "kind": "month", "today": "2027-03-31", "this": ["2027-03-01", "2027-03-31"], "before": ["2027-02-01", "2027-02-28"], "unfinished": false, "says": ["1 to 31 March 2027", "1 to 28 February 2027"]},
+    {"name": "a day that the month before did not have", "kind": "month", "today": "2027-03-30", "this": ["2027-03-01", "2027-03-30"], "before": ["2027-02-01", "2027-02-28"], "unfinished": true, "says": ["1 to 30 March 2027", "1 to 28 February 2027"]},
+    {"name": "29 February ends its month", "kind": "month", "today": "2028-02-29", "this": ["2028-02-01", "2028-02-29"], "before": ["2028-01-01", "2028-01-31"], "unfinished": false, "says": ["1 to 29 February 2028", "1 to 31 January 2028"]},
+    {"name": "28 February of a leap year does not", "kind": "month", "today": "2028-02-28", "this": ["2028-02-01", "2028-02-28"], "before": ["2028-01-01", "2028-01-28"], "unfinished": true, "says": ["1 to 28 February 2028", "1 to 28 January 2028"]},
+    {"name": "the end of the first quarter", "kind": "quarter", "today": "2027-03-31", "this": ["2027-01-01", "2027-03-31"], "before": ["2026-10-01", "2026-12-31"], "unfinished": false, "says": ["1 January to 31 March 2027", "1 October to 31 December 2026"]},
+    {"name": "the first day of the second quarter", "kind": "quarter", "today": "2027-04-01", "this": ["2027-04-01", "2027-04-01"], "before": ["2027-01-01", "2027-01-01"], "unfinished": true, "says": ["1 April 2027", "1 January 2027"]},
+    {"name": "31 May is the end of the second month", "kind": "quarter", "today": "2027-05-31", "this": ["2027-04-01", "2027-05-31"], "before": ["2027-01-01", "2027-02-28"], "unfinished": true, "says": ["1 April to 31 May 2027", "1 January to 28 February 2027"]},
+    {"name": "the end of the second quarter", "kind": "quarter", "today": "2027-06-30", "this": ["2027-04-01", "2027-06-30"], "before": ["2027-01-01", "2027-03-31"], "unfinished": false, "says": ["1 April to 30 June 2027", "1 January to 31 March 2027"]},
+    {"name": "29 February in a year", "kind": "year", "today": "2028-02-29", "this": ["2028-01-01", "2028-02-29"], "before": ["2027-01-01", "2027-02-28"], "unfinished": true, "says": ["1 January to 29 February 2028", "1 January to 28 February 2027"]},
+    {"name": "the last day of a year", "kind": "year", "today": "2027-12-31", "this": ["2027-01-01", "2027-12-31"], "before": ["2026-01-01", "2026-12-31"], "unfinished": false, "says": ["1 January to 31 December 2027", "1 January to 31 December 2026"]},
+    {"name": "chosen days that are over", "kind": "dates", "from": "2027-01-05", "to": "2027-01-11", "today": "2027-01-12", "this": ["2027-01-05", "2027-01-11"], "before": ["2026-12-29", "2027-01-04"], "unfinished": false, "says": ["5 to 11 January 2027", "29 December 2026 to 4 January 2027"]},
+    {"name": "chosen days with today in them", "kind": "dates", "from": "2027-01-05", "to": "2027-01-31", "today": "2027-01-12", "this": ["2027-01-05", "2027-01-12"], "before": ["2026-12-09", "2026-12-16"], "unfinished": true, "says": ["5 to 12 January 2027", "9 to 16 December 2026"]},
+    {"name": "one chosen day", "kind": "dates", "from": "2027-03-01", "to": "2027-03-01", "today": "2027-03-01", "this": ["2027-03-01", "2027-03-01"], "before": ["2027-02-28", "2027-02-28"], "unfinished": false, "says": ["1 March 2027", "28 February 2027"]},
+    {"name": "chosen days that are still to come", "kind": "dates", "from": "2027-02-01", "to": "2027-02-05", "today": "2027-01-12", "this": ["2027-02-01", "2027-02-05"], "before": ["2027-01-27", "2027-01-31"], "unfinished": false, "says": ["1 to 5 February 2027", "27 to 31 January 2027"]},
+    {"name": "a last day before the first", "kind": "dates", "from": "2027-01-05", "to": "2027-01-04", "today": "2027-01-12"},
+    {"name": "no last day", "kind": "dates", "from": "2027-01-05", "to": "", "today": "2027-01-12"},
+    {"name": "a day that there is not", "kind": "dates", "from": "2027-02-29", "to": "2027-03-01", "today": "2027-01-12"},
+    {"name": "something else", "kind": "decade", "today": "2027-01-12"}
+  ]
+}

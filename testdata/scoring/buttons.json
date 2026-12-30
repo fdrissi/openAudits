@@ -1,0 +1,87 @@
+[
+  {
+    "content": {"sections": [
+      {"id": "s1", "groups": [
+        {"questions": [
+          {"id": "q1", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": true}, {"id": "na", "name": "N/A", "score": null}]},
+          {"id": "q2", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]}
+        ]},
+        {"questions": [
+          {"id": "q3", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]}
+        ]}
+      ]},
+      {"id": "s2", "groups": [
+        {"questions": [
+          {"id": "q4", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]},
+          {"id": "q5", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]}
+        ]}
+      ]}
+    ]},
+    "cases": [
+      {
+        "name": "nothing answered",
+        "answers": {},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 5, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 2, "critical": []}
+        ]}
+      },
+      {
+        "name": "all N/A",
+        "answers": {"q1": "na", "q2": "na", "q3": "na", "q4": "na", "q5": "na"},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 5, "unanswered": 0, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 3, "unanswered": 0, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 2, "unanswered": 0, "critical": []}
+        ]}
+      },
+      {
+        "name": "all passed",
+        "answers": {"q1": "pass", "q2": "pass", "q3": "pass", "q4": "pass", "q5": "pass"},
+        "want": {"score": 100, "result": "passed", "passed": 5, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 3, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": []},
+          {"id": "s2", "score": 100, "result": "passed", "passed": 2, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": []}
+        ]}
+      },
+      {
+        "name": "N/A and unanswered questions are left out of the score",
+        "answers": {"q1": "pass", "q2": "fail", "q3": "na", "q4": "pass"},
+        "want": {"score": 67, "result": "passed", "passed": 2, "failed": 1, "notApplicable": 1, "unanswered": 1, "critical": [], "sections": [
+          {"id": "s1", "score": 50, "result": "passed", "passed": 1, "failed": 1, "notApplicable": 1, "unanswered": 0, "critical": []},
+          {"id": "s2", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": []}
+        ]}
+      },
+      {
+        "name": "an ordinary fail does not fail the audit",
+        "answers": {"q2": "fail"},
+        "want": {"score": 0, "result": "passed", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 4, "critical": [], "sections": [
+          {"id": "s1", "score": 0, "result": "passed", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 2, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 2, "critical": []}
+        ]}
+      },
+      {
+        "name": "an answer that is not in the list counts as unanswered",
+        "answers": {"q1": "gone", "q2": "pass", "q3": "Pass", "q4": "", "q5": null},
+        "want": {"score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 4, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 2, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 2, "critical": []}
+        ]}
+      },
+      {
+        "name": "a value of the wrong kind counts as unanswered",
+        "answers": {"q1": 1, "q2": true, "q3": ["pass"], "q4": {"id": "pass"}, "q5": "pass"},
+        "want": {"score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 4, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": []},
+          {"id": "s2", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": []}
+        ]}
+      },
+      {
+        "name": "an answer to a question that is not in the checklist is ignored",
+        "answers": {"q9": "fail", "q4": "pass"},
+        "want": {"score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 4, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": []},
+          {"id": "s2", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": []}
+        ]}
+      }
+    ]
+  }
+]

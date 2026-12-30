@@ -1,0 +1,130 @@
+{
+  "sites": { "bridge": "cafes", "harbour": "cafes", "mill": "bakeries", "station": "kiosks", "stall": "" },
+  "checklists": ["safety", "food"],
+  "cases": [
+    {
+      "name": "the owner, whatever else is there",
+      "access": { "owner": true, "parts": [], "keepsAudits": true, "siteIds": ["mill"], "checklistIds": ["food"], "rules": [] },
+      "may": ["do_audits", "remove_audits", "set_up", "manage_people", "see_results", "see_all_actions", "approve_actions", "approve_audits", "everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "no role",
+      "access": { "owner": false, "parts": ["app", "web", "results"], "keepsAudits": false, "siteIds": [], "checklistIds": [], "rules": [] },
+      "may": ["everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "rules about permissions add up",
+      "access": {
+        "owner": false, "parts": ["app", "web", "results"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [
+          { "kind": "permissions", "parts": [], "permissions": ["do_audits", "see_results"], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "permissions", "parts": [], "permissions": ["approve_actions", "do_audits"], "departmentIds": [], "siteIds": [], "checklistIds": [] }
+        ]
+      },
+      "may": ["do_audits", "see_results", "approve_actions", "everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "a rule about parts gives no removing, no people and no approving",
+      "access": {
+        "owner": false, "parts": ["app", "web", "results"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [{ "kind": "parts", "parts": ["app", "web", "results"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] }]
+      },
+      "may": ["do_audits", "set_up", "see_results", "see_all_actions", "everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "a part that is off takes its permissions away, and approving belongs to none",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [
+          { "kind": "permissions", "parts": [], "permissions": ["do_audits", "remove_audits", "set_up", "manage_people", "see_results", "see_all_actions", "approve_actions", "approve_audits"], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "parts", "parts": ["web", "results"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] }
+        ]
+      },
+      "may": ["do_audits", "remove_audits", "approve_actions", "approve_audits", "everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "somebody who cannot delete audits",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": true, "siteIds": [], "checklistIds": [],
+        "rules": [{ "kind": "permissions", "parts": [], "permissions": ["do_audits", "remove_audits"], "departmentIds": [], "siteIds": [], "checklistIds": [] }]
+      },
+      "may": ["do_audits", "everywhere", "add_sites", "add_checklists"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "a department and one more site",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [
+          { "kind": "parts", "parts": ["app"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "places", "parts": [], "permissions": [], "departmentIds": ["cafes"], "siteIds": ["station"], "checklistIds": [] }
+        ]
+      },
+      "may": ["do_audits", "add_checklists"],
+      "sites": ["bridge", "harbour", "station"],
+      "checklists": ["food", "safety"]
+    },
+    {
+      "name": "two rules about places add up, each with its own checklists",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [
+          { "kind": "parts", "parts": ["app"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "places", "parts": [], "permissions": [], "departmentIds": ["cafes"], "siteIds": [], "checklistIds": ["food"] },
+          { "kind": "places", "parts": [], "permissions": [], "departmentIds": [], "siteIds": ["mill"], "checklistIds": ["safety"] }
+        ]
+      },
+      "may": ["do_audits"],
+      "sites": ["bridge", "harbour", "mill"],
+      "checklists": ["food", "safety"],
+      "together": ["bridge food", "harbour food", "mill safety"]
+    },
+    {
+      "name": "a rule about checklists alone covers every site",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": [], "checklistIds": [],
+        "rules": [
+          { "kind": "parts", "parts": ["app"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "places", "parts": [], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": ["food"] }
+        ]
+      },
+      "may": ["do_audits", "add_sites"],
+      "sites": ["bridge", "harbour", "mill", "stall", "station"],
+      "checklists": ["food"]
+    },
+    {
+      "name": "what is picked for the person narrows the role",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": ["bridge", "mill"], "checklistIds": ["safety"],
+        "rules": [
+          { "kind": "parts", "parts": ["app"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] },
+          { "kind": "places", "parts": [], "permissions": [], "departmentIds": ["cafes"], "siteIds": [], "checklistIds": [] }
+        ]
+      },
+      "may": ["do_audits"],
+      "sites": ["bridge"],
+      "checklists": ["safety"]
+    },
+    {
+      "name": "picked sites without a rule about places",
+      "access": {
+        "owner": false, "parts": ["app"], "keepsAudits": false, "siteIds": ["stall"], "checklistIds": [],
+        "rules": [{ "kind": "parts", "parts": ["app"], "permissions": [], "departmentIds": [], "siteIds": [], "checklistIds": [] }]
+      },
+      "may": ["do_audits", "add_checklists"],
+      "sites": ["stall"],
+      "checklists": ["food", "safety"]
+    }
+  ]
+}

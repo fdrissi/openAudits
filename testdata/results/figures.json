@@ -1,0 +1,276 @@
+{
+  "sites": {"Harbour": "Europe/London", "Mill": "Europe/London", "Quay": "Pacific/Auckland"},
+  "versions": {
+    "Opening 1": [
+      {"id": "fridge", "text": "Fridge cold", "section": "Store"},
+      {"id": "floor", "text": "Floor clean", "section": "Store"},
+      {"id": "again", "text": "Floor cleaned at once", "section": "Store", "after": "floor"},
+      {"id": "door", "text": "Fire door shut", "section": "Safety", "critical": true}
+    ],
+    "Opening 2": [
+      {"id": "fridge", "text": "Fridge at 5 degrees or less", "section": "Store"},
+      {"id": "floor", "text": "Floor clean", "section": "Store"},
+      {"id": "again", "text": "Floor cleaned at once", "section": "Store", "after": "floor"},
+      {"id": "door", "text": "Fire door shut", "section": "Safety", "critical": true}
+    ],
+    "Closing 1": [
+      {"id": "lights", "text": "Lights off", "section": "Shop"},
+      {"id": "alarm", "text": "Alarm on", "section": "Shop", "critical": true}
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "no audits",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "before": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "site": [], "section": [], "question": [], "person": [], "questions": [], "latest": [], "repeats": []}
+      }]
+    },
+    {
+      "name": "one audit",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [{"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PFPP"}],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "1 audit, 75%, 3 P, 1 F, 0 N, 0 critical", "before": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "site": ["Harbour 75 of 1, before none of 0"],
+          "section": ["Store 67 of 3, before none of 0", "Safety 100 of 1, before none of 0"],
+          "question": ["Floor clean 0 of 1, before none of 0", "Fire door shut 100 of 1, before none of 0", "Floor cleaned at once 100 of 1, before none of 0", "Fridge cold 100 of 1, before none of 0"],
+          "person": ["Tom Lindqvist 75 of 1, before none of 0"],
+          "questions": ["Floor clean 0 P, 1 F, 0 N, 100%", "Fire door shut 1 P, 0 F, 0 N, 0%", "Floor cleaned at once 1 P, 0 F, 0 N, 0%", "Fridge cold 1 P, 0 F, 0 N, 0%"],
+          "latest": ["Harbour: Opening 75, average 75"], "repeats": []}
+      }]
+    },
+    {
+      "name": "N/A only, and nothing answered at all, have no score",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-05", "answers": "NN-N"},
+        {"version": "Opening 1", "site": "Mill", "by": "Tom", "date": "2027-01-06", "answers": "----"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "3 audits, 2 without a score, 100%, 3 P, 0 F, 3 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "site": ["Harbour 100 of 1, before none of 0", "Mill none of 0, before none of 0"],
+          "questions": ["Fire door shut 1 P, 0 F, 1 N, 0%", "Floor clean 1 P, 0 F, 1 N, 0%", "Fridge cold 1 P, 0 F, 1 N, 0%"],
+          "latest": ["Harbour: Opening none, average none", "Mill: Opening none, average none"], "repeats": []}
+      }, {
+        "kind": "dates", "from": "2027-01-05", "to": "2027-01-05",
+        "want": {"this": "1 audit, 1 without a score, no score, 0 P, 0 F, 3 N, 0 critical", "before": "1 audit, 100%, 3 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "section": ["Safety none of 0, before 100 of 1", "Store none of 0, before 100 of 2"],
+          "questions": ["Fire door shut 0 P, 0 F, 1 N, none", "Floor clean 0 P, 0 F, 1 N, none", "Fridge cold 0 P, 0 F, 1 N, none"]}
+      }]
+    },
+    {
+      "name": "a month that is not over is compared with the same days, and a half is rounded up once",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Priya", "date": "2027-01-12", "answers": "FP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-05", "answers": "FP-F"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-12", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-13", "answers": "FFFF"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "2 audits, 84%, 5 P, 1 F, 0 N, 0 critical", "before": "2 audits, 67%, 4 P, 2 F, 0 N, 1 critical", "change": 17, "says": "17 points higher",
+          "site": ["Harbour 84 of 2, before 67 of 2, change 17"],
+          "section": ["Store 75 of 4, before 75 of 4, change 0", "Safety 100 of 2, before 50 of 2, change 50"],
+          "question": ["Fridge cold 50 of 2, before 50 of 2, change 0", "Fire door shut 100 of 2, before 50 of 2, change 50", "Floor clean 100 of 2, before 100 of 2, change 0"],
+          "person": ["Priya Nair 67 of 1, before none of 0", "Tom Lindqvist 100 of 1, before 67 of 2, change 33"],
+          "questions": ["Fridge cold 1 P, 1 F, 0 N, 50%", "Fire door shut 2 P, 0 F, 0 N, 0%", "Floor clean 2 P, 0 F, 0 N, 0%"],
+          "latest": ["Harbour: Opening 67, average 67"], "repeats": ["Fridge cold at Harbour: P F P F"]}
+      }]
+    },
+    {
+      "name": "nothing in this period and something in the one before",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [{"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-12", "answers": "PFPP"}],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "before": "1 audit, 75%, 3 P, 1 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "site": ["Harbour none of 0, before 75 of 1"], "questions": [], "latest": ["Harbour: Opening 75, average 75"]}
+      }]
+    },
+    {
+      "name": "a week over new year",
+      "now": "2027-01-03T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-27", "answers": "PFPP"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-28", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-03", "answers": "FF-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PP-P"}
+      ],
+      "asks": [{
+        "kind": "week",
+        "want": {"this": "2 audits, 67%, 4 P, 2 F, 0 N, 0 critical", "before": "1 audit, 75%, 3 P, 1 F, 0 N, 0 critical", "change": -8, "says": "8 points lower",
+          "repeats": ["Floor clean at Harbour: F P F P"]}
+      }]
+    },
+    {
+      "name": "29 February against the year before",
+      "now": "2028-02-29T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2028-02-29", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-02-28", "answers": "PFFP"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-03-01", "answers": "FFFF"}
+      ],
+      "asks": [{
+        "kind": "year",
+        "want": {"this": "1 audit, 100%, 3 P, 0 F, 0 N, 0 critical", "before": "1 audit, 50%, 2 P, 2 F, 0 N, 0 critical", "change": 50, "says": "50 points higher"}
+      }]
+    },
+    {
+      "name": "the end of a quarter, which is over already for a person further east",
+      "now": "2027-03-31T20:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-03-31", "answers": "PFPP"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-31", "answers": "PFPP"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-10-01", "answers": "FFFP"}
+      ],
+      "asks": [{
+        "kind": "quarter",
+        "want": {"this": "1 audit, 75%, 3 P, 1 F, 0 N, 0 critical", "before": "2 audits, 50%, 4 P, 4 F, 0 N, 0 critical", "change": 25, "says": "25 points higher"}
+      }, {
+        "kind": "quarter", "zone": "Pacific/Auckland",
+        "want": {"this": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "before": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare"}
+      }]
+    },
+    {
+      "name": "an audit belongs to the day at its site",
+      "now": "2027-01-31T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-31", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Quay", "by": "Tom", "date": "2027-02-01", "answers": "FP-P"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "1 audit, 100%, 3 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare", "site": ["Harbour 100 of 1, before none of 0"],
+          "latest": ["Harbour: Opening 100, average 100", "Quay: Opening 67, average 67"]}
+      }, {
+        "kind": "month", "zone": "Pacific/Auckland",
+        "want": {"this": "1 audit, 67%, 2 P, 1 F, 0 N, 0 critical", "before": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare", "site": ["Quay 67 of 1, before none of 0"]}
+      }]
+    },
+    {
+      "name": "an answer to a question that was not asked in the end counts nowhere",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PPFP"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-05", "answers": "PFFP"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "2 audits, 75%, 5 P, 2 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "questions": ["Floor cleaned at once 0 P, 1 F, 0 N, 100%", "Floor clean 1 P, 1 F, 0 N, 50%", "Fire door shut 2 P, 0 F, 0 N, 0%", "Fridge cold 2 P, 0 F, 0 N, 0%"],
+          "repeats": []}
+      }]
+    },
+    {
+      "name": "a question with two wordings is one question",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1", "Opening 2"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "FP-P"},
+        {"version": "Opening 2", "site": "Harbour", "by": "Tom", "date": "2027-01-05", "answers": "FP-P"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "2 audits, 67%, 4 P, 2 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "questions": ["Fridge at 5 degrees or less 0 P, 2 F, 0 N, 100%", "Fire door shut 2 P, 0 F, 0 N, 0%", "Floor clean 2 P, 0 F, 0 N, 0%"],
+          "wordings": {"fridge": ["Fridge at 5 degrees or less from 2 to 2", "Fridge cold from 1 to 1"], "floor": ["Floor clean from 1 to 2"]},
+          "repeats": ["Fridge at 5 degrees or less at Harbour: F F"]}
+      }]
+    },
+    {
+      "name": "one that was corrected and finished again counts once, and one that waits not at all",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Joel", "date": "2027-01-04", "answers": "FP-P", "then": ["waits", "sent back", "answered PP-P", "finished", "approved"]},
+        {"version": "Opening 1", "site": "Harbour", "by": "Joel", "date": "2027-01-05", "answers": "FP-P", "then": ["waits"]},
+        {"version": "Opening 1", "site": "Harbour", "by": "Joel", "date": "2027-01-06", "answers": "FP-P", "then": ["waits", "sent back"]},
+        {"version": "Opening 1", "site": "Harbour", "by": "Joel", "date": "2027-01-07", "answers": "PFPP", "then": ["waits", "approved"]}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "2 audits, 88%, 6 P, 1 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare", "waiting": 1, "sentBack": 1,
+          "questions": ["Floor clean 1 P, 1 F, 0 N, 50%", "Fire door shut 2 P, 0 F, 0 N, 0%", "Floor cleaned at once 1 P, 0 F, 0 N, 0%", "Fridge cold 2 P, 0 F, 0 N, 0%"],
+          "latest": ["Harbour: Opening 75, average 75"], "repeats": []}
+      }]
+    },
+    {
+      "name": "one in the archive and one that was deleted are gone",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-05", "answers": "FP-P", "then": ["archived"]},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-06", "answers": "FP-P", "then": ["archived", "deleted"]}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "1 audit, 100%, 3 P, 0 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "questions": ["Fire door shut 1 P, 0 F, 0 N, 0%", "Floor clean 1 P, 0 F, 0 N, 0%", "Fridge cold 1 P, 0 F, 0 N, 0%"],
+          "latest": ["Harbour: Opening 100, average 100"], "repeats": []}
+      }]
+    },
+    {
+      "name": "another auditor and another day afterwards",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "FP-P", "then": ["done by Priya"]},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2026-12-31", "answers": "PP-P", "then": ["done on 2027-01-02"]}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "2 audits, 84%, 5 P, 1 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "person": ["Priya Nair 67 of 1, before none of 0", "Tom Lindqvist 100 of 1, before none of 0"]}
+      }]
+    },
+    {
+      "name": "the average score of a site is not the average of its latest audits",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1", "Closing 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "PP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-06", "answers": "FP-P"},
+        {"version": "Closing 1", "site": "Harbour", "by": "Priya", "date": "2027-01-05", "answers": "PF"},
+        {"version": "Opening 1", "site": "Mill", "by": "Priya", "date": "2027-01-03", "answers": "PFPP"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "4 audits, 73%, 9 P, 3 F, 0 N, 1 critical", "change": null, "says": "Nothing to compare",
+          "site": ["Harbour 72 of 3, before none of 0", "Mill 75 of 1, before none of 0"],
+          "section": ["Shop 50 of 2, before none of 0", "Store 71 of 7, before none of 0", "Safety 100 of 3, before none of 0"],
+          "person": ["Priya Nair 63 of 2, before none of 0", "Tom Lindqvist 84 of 2, before none of 0"],
+          "latest": ["Harbour: Closing 50, Opening 67, average 59", "Mill: Closing -, Opening 75, average 75"], "repeats": []}
+      }, {
+        "kind": "month", "checklist": "Opening",
+        "want": {"this": "3 audits, 81%, 8 P, 2 F, 0 N, 0 critical", "change": null, "says": "Nothing to compare",
+          "site": ["Mill 75 of 1, before none of 0", "Harbour 84 of 2, before none of 0"]}
+      }, {
+        "kind": "week",
+        "want": {"this": "0 audits, no score, 0 P, 0 F, 0 N, 0 critical", "before": "2 audits, 75%, 4 P, 1 F, 0 N, 1 critical", "change": null, "says": "Nothing to compare"}
+      }]
+    },
+    {
+      "name": "only the last four audits make a repeat failure, and N/A is one of them",
+      "now": "2027-01-12T12:00:00Z", "versions": ["Opening 1"],
+      "audits": [
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-01", "answers": "FF-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-02", "answers": "FP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-03", "answers": "PF-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-04", "answers": "NP-P"},
+        {"version": "Opening 1", "site": "Harbour", "by": "Tom", "date": "2027-01-05", "answers": "FP-P"},
+        {"version": "Opening 1", "site": "Mill", "by": "Tom", "date": "2027-01-05", "answers": "FFFF"},
+        {"version": "Opening 1", "site": "Mill", "by": "Tom", "date": "2027-01-06", "answers": "PP-F"}
+      ],
+      "asks": [{
+        "kind": "month",
+        "want": {"this": "7 audits, 57%, 11 P, 10 F, 1 N, 2 critical", "change": null, "says": "Nothing to compare",
+          "repeats": ["Fire door shut at Mill: F F", "Fridge cold at Harbour: F P N F"]}
+      }]
+    }
+  ]
+}

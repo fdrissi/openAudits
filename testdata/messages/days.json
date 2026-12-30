@@ -1,0 +1,33 @@
+{
+  "message": {"frequency": "once", "startOn": "2027-01-12", "endOn": "2027-01-14", "startTime": "09:00"},
+  "days": [
+    {"name": "once, before its day", "message": {}, "timeZone": "Europe/London", "now": "2027-01-11T12:00:00Z", "want": ""},
+    {"name": "once, a minute before its time", "message": {}, "timeZone": "Europe/London", "now": "2027-01-12T08:59:59Z", "want": ""},
+    {"name": "once, at its time", "message": {}, "timeZone": "Europe/London", "now": "2027-01-12T09:00:00Z", "want": "2027-01-12"},
+    {"name": "once, on the next day it still has its first day", "message": {}, "timeZone": "Europe/London", "now": "2027-01-13T03:00:00Z", "want": "2027-01-12"},
+    {"name": "once, the last minute of the end date", "message": {}, "timeZone": "Europe/London", "now": "2027-01-14T23:59:59Z", "want": "2027-01-12"},
+    {"name": "once, after the end date", "message": {}, "timeZone": "Europe/London", "now": "2027-01-15T00:00:00Z", "want": ""},
+    {"name": "once, on one day only", "message": {"endOn": "2027-01-12"}, "timeZone": "Europe/London", "now": "2027-01-12T22:00:00Z", "want": "2027-01-12"},
+    {"name": "Paris is an hour earlier", "message": {}, "timeZone": "Europe/Paris", "now": "2027-01-12T08:00:00Z", "want": "2027-01-12"},
+    {"name": "Paris is over an hour earlier", "message": {}, "timeZone": "Europe/Paris", "now": "2027-01-14T23:00:00Z", "want": ""},
+    {"name": "Auckland starts while it is the day before in London", "message": {}, "timeZone": "Pacific/Auckland", "now": "2027-01-11T20:00:00Z", "want": "2027-01-12"},
+    {"name": "Los Angeles has not begun when London has", "message": {}, "timeZone": "America/Los_Angeles", "now": "2027-01-12T09:00:00Z", "want": ""},
+    {"name": "Los Angeles still shows it when London is over", "message": {}, "timeZone": "America/Los_Angeles", "now": "2027-01-15T07:59:00Z", "want": "2027-01-12"},
+    {"name": "daily, before the time of the first day", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-12T08:59:59Z", "want": ""},
+    {"name": "daily, the first day", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-12T09:00:00Z", "want": "2027-01-12"},
+    {"name": "daily, until midnight", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-12T23:59:59Z", "want": "2027-01-12"},
+    {"name": "daily, nothing between midnight and its time", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-13T00:00:00Z", "want": ""},
+    {"name": "daily, the next day", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-13T09:00:00Z", "want": "2027-01-13"},
+    {"name": "daily, the end date is one of its days", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-14T18:00:00Z", "want": "2027-01-14"},
+    {"name": "daily, after the end date", "message": {"frequency": "daily"}, "timeZone": "Europe/London", "now": "2027-01-15T09:00:00Z", "want": ""},
+    {"name": "daily, another day in Auckland at the same moment", "message": {"frequency": "daily"}, "timeZone": "Pacific/Auckland", "now": "2027-01-12T21:00:00Z", "want": "2027-01-13"},
+    {"name": "daily, the day before the clocks go forward", "message": {"frequency": "daily", "startOn": "2027-03-26", "endOn": "2027-03-30"}, "timeZone": "Europe/London", "now": "2027-03-27T09:00:00Z", "want": "2027-03-27"},
+    {"name": "daily, the clocks go forward: an hour earlier", "message": {"frequency": "daily", "startOn": "2027-03-26", "endOn": "2027-03-30"}, "timeZone": "Europe/London", "now": "2027-03-28T08:00:00Z", "want": "2027-03-28"},
+    {"name": "daily, the clocks go forward: not earlier than that", "message": {"frequency": "daily", "startOn": "2027-03-26", "endOn": "2027-03-30"}, "timeZone": "Europe/London", "now": "2027-03-28T07:59:59Z", "want": ""},
+    {"name": "daily, at a time that is left out it comes at the next one", "message": {"frequency": "daily", "startOn": "2027-03-26", "endOn": "2027-03-30", "startTime": "01:30"}, "timeZone": "Europe/London", "now": "2027-03-28T01:00:00Z", "want": "2027-03-28"},
+    {"name": "daily, the clocks go back: from the first of two half past ones", "message": {"frequency": "daily", "startOn": "2027-10-30", "endOn": "2027-11-02", "startTime": "01:30"}, "timeZone": "Europe/London", "now": "2027-10-31T00:30:00Z", "want": "2027-10-31"},
+    {"name": "daily, the clocks go back: the day is an hour longer", "message": {"frequency": "daily", "startOn": "2027-10-30", "endOn": "2027-11-02"}, "timeZone": "Europe/London", "now": "2027-10-31T23:59:59Z", "want": "2027-10-31"},
+    {"name": "daily at midnight, the whole day", "message": {"frequency": "daily", "startTime": "00:00"}, "timeZone": "Europe/London", "now": "2027-01-13T00:00:00Z", "want": "2027-01-13"},
+    {"name": "daily over the end of a year", "message": {"frequency": "daily", "startOn": "2027-12-31", "endOn": "2028-01-01"}, "timeZone": "Europe/London", "now": "2028-01-01T10:00:00Z", "want": "2028-01-01"}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Workplace safety",
+  "about": "For a workshop, a warehouse, a shop or an office.",
+  "sections": [
+    {
+      "name": "Floors and stairs",
+      "questions": [
+        {"text": "Are walkways clear and dry?", "photo": true, "action": "Clear or dry the walkway, and put up a sign until it is safe."},
+        {"text": "Are floors free of holes, loose tiles and lifted carpet?", "photo": true, "comment": true},
+        {"text": "Are stairs clear, with a firm handrail?", "comment": true},
+        {"text": "Are cables out of the way of feet and wheels?"},
+        {"text": "Is there enough light to see every step?"}
+      ]
+    },
+    {
+      "name": "Machines and tools",
+      "questions": [
+        {"text": "Do machines have all their guards in place?", "critical": true, "photo": true, "comment": true, "action": "Stop the machine and keep it out of use until the guard is back in place."},
+        {"text": "Can people reach the stop button of each machine?", "comment": true},
+        {"text": "Is damaged equipment out of use and marked?", "photo": true},
+        {"text": "Are ladders whole and do they stand firm?", "comment": true},
+        {"text": "Are plugs and cables of tools whole?", "photo": true}
+      ]
+    },
+    {
+      "name": "Storing and lifting",
+      "questions": [
+        {"text": "Are shelves firm and not overloaded?", "photo": true},
+        {"text": "Are heavy things stored low, where people can lift them safely?"},
+        {"text": "Are chemicals labelled and shut away?", "comment": true},
+        {"text": "Is there a sheet that says how to use each chemical safely?", "comment": true, "onlyIf": {"question": "Are chemicals labelled and shut away?", "is": false, "answer": "N/A"}}
+      ]
+    },
+    {
+      "name": "People",
+      "questions": [
+        {"text": "Is the first aid box full and in date?", "comment": true, "action": "Fill up the first aid box and replace what is out of date."},
+        {"text": "Do the people on shift know who gives first aid?"},
+        {"text": "Do people wear the protective clothing that their work needs?", "comment": true},
+        {"text": "Were new people shown how to do their work safely?", "comment": true},
+        {"text": "Is every accident since the last check written down?", "help": "Write here only whether it is written down, not who was hurt."}
+      ]
+    },
+    {
+      "name": "Rooms",
+      "questions": [
+        {"text": "Is the air fresh and the temperature right for the work?"},
+        {"text": "Are desks, chairs and screens set up for the people who use them?"},
+        {"text": "Are toilets and wash basins clean and stocked?"},
+        {"text": "Is there anything else to note?", "type": "text", "optional": true}
+      ]
+    }
+  ]
+}

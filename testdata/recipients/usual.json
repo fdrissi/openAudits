@@ -1,0 +1,32 @@
+[
+  {
+    "name": "the people of the site come before those of the checklist, and to before copies",
+    "delivery": { "siteRecipients": true, "to": ["area@north.example"], "cc": ["copy@north.example"], "bcc": ["quiet@north.example"] },
+    "site": [{ "kind": "to", "email": "harbour@north.example" }, { "kind": "cc", "email": "manager@north.example" }],
+    "recipients": [
+      { "kind": "to", "email": "harbour@north.example" },
+      { "kind": "to", "email": "area@north.example" },
+      { "kind": "cc", "email": "manager@north.example" },
+      { "kind": "cc", "email": "copy@north.example" },
+      { "kind": "bcc", "email": "quiet@north.example" }
+    ]
+  },
+  {
+    "name": "everybody once, also with other capital letters, in the first place they have",
+    "delivery": { "siteRecipients": true, "to": ["Area@North.example"], "cc": ["area@north.example"], "bcc": ["manager@north.example"] },
+    "site": [{ "kind": "cc", "email": "Manager@north.example" }, { "kind": "to", "email": "area@north.example" }],
+    "recipients": [{ "kind": "to", "email": "area@north.example" }, { "kind": "cc", "email": "Manager@north.example" }]
+  },
+  {
+    "name": "without the people of the site",
+    "delivery": { "siteRecipients": false, "to": [], "cc": ["copy@north.example"], "bcc": [] },
+    "site": [{ "kind": "to", "email": "harbour@north.example" }],
+    "recipients": [{ "kind": "cc", "email": "copy@north.example" }]
+  },
+  {
+    "name": "nobody",
+    "delivery": { "siteRecipients": true, "to": [], "cc": [], "bcc": [] },
+    "site": [],
+    "recipients": []
+  }
+]

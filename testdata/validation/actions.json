@@ -1,0 +1,24 @@
+[
+  {
+    "content": {"sections": [{"id": "s", "groups": [{"id": "g", "questions": [
+      {"id": "must", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": true, "required": true, "answerIds": ["fail"]}},
+      {"id": "offer", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": true, "required": false, "answerIds": ["fail"]}},
+      {"id": "off", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": true, "answerIds": ["fail"]}},
+      {"id": "cold", "type": "temperature", "required": true, "active": true, "weight": 1, "answers": [], "min": 0, "max": 5, "action": {"on": true, "required": true, "answerIds": []}}
+    ]}]}]},
+    "cases": [
+      {"name": "each fails with no action", "answers": {"must": {"value": "fail", "comment": ""}, "offer": {"value": "fail", "comment": ""}, "off": {"value": "fail", "comment": ""}, "cold": {"value": 9, "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "must", "need": "action"}, {"questionId": "cold", "need": "action"}]},
+      {"name": "each has its action", "answers": {"must": {"value": "fail", "comment": ""}, "offer": {"value": "fail", "comment": ""}, "off": {"value": "fail", "comment": ""}, "cold": {"value": -1, "comment": ""}}, "actions": ["must", "cold"], "photos": [], "want": []},
+      {"name": "only the answers in the rule ask for one", "answers": {"must": {"value": "na", "comment": ""}, "offer": {"value": "pass", "comment": ""}, "off": {"value": "pass", "comment": ""}, "cold": {"value": 5, "comment": ""}}, "actions": [], "photos": [], "want": []},
+      {"name": "an action for another question does not count", "answers": {"must": {"value": "fail", "comment": ""}, "offer": {"value": "fail", "comment": ""}, "off": {"value": "pass", "comment": ""}, "cold": {"value": 0, "comment": ""}}, "actions": ["offer"], "photos": [], "want": [{"questionId": "must", "need": "action"}]}
+    ]
+  },
+  {
+    "content": {"sections": [{"id": "s", "groups": [{"id": "g", "questions": [
+      {"id": "both", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": true, "photoRequired": true, "failsAudit": false}, {"id": "poor", "score": 50, "countsAsFailed": false, "commentRequired": true, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": true, "required": true, "answerIds": ["fail"]}}
+    ]}]}]},
+    "cases": [
+      {"name": "everything one answer asks for", "answers": {"both": {"value": "fail", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "both", "need": "comment"}, {"questionId": "both", "need": "photo"}, {"questionId": "both", "need": "action"}]}
+    ]
+  }
+]

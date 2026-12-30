@@ -1,0 +1,14 @@
+{
+  "design": {"logoId": "", "rightLogoId": "", "title": "", "description": "", "usage": "", "confidentiality": "", "sections": true, "failures": true, "answers": true, "photos": true, "photoSize": "medium", "actions": true, "signature": true, "tags": false},
+  "cases": [
+    {"name": "the usual look", "change": {}, "want": {}},
+    {"name": "everything off", "change": {"sections": false, "failures": false, "answers": false, "photos": false, "actions": false, "signature": false, "photoSize": "small"}, "want": {}},
+    {"name": "large photos", "change": {"photoSize": "large"}, "want": {}},
+    {"name": "a size that is not there", "change": {"photoSize": "huge"}, "want": {"photoSize": "Choose small, medium or large."}},
+    {"name": "no size", "change": {"photoSize": ""}, "want": {"photoSize": "Choose small, medium or large."}},
+    {"name": "a title of 200", "letters": {"title": 200}, "want": {}},
+    {"name": "a title of 201", "letters": {"title": 201}, "want": {"title": "The title is too long. Use up to 200 characters."}},
+    {"name": "texts of 2,000", "letters": {"description": 2000, "usage": 2000, "confidentiality": 2000}, "want": {}},
+    {"name": "texts of 2,001", "letters": {"description": 2001, "usage": 2001, "confidentiality": 2001}, "want": {"description": "This text is too long. Use up to 2,000 characters.", "usage": "This text is too long. Use up to 2,000 characters.", "confidentiality": "This text is too long. Use up to 2,000 characters."}}
+  ]
+}

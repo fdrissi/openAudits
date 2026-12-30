@@ -1,0 +1,41 @@
+[
+  {
+    "storage": {"provider": "amazon", "name": "Photos", "endpoint": "https://s3.eu-central-1.amazonaws.com", "region": "eu-central-1", "bucket": "audit-photos", "folder": "", "pathStyle": false, "keyId": "AN-ID", "secret": "a-secret/+="},
+    "cases": [
+      {"name": "all of it", "change": {}, "cleaned": {}, "want": {}},
+      {"name": "spaces and slashes around what was pasted", "change": {"name": " Photos ", "endpoint": " https://S3.EU-Central-1.amazonaws.com/ ", "region": " eu-central-1 ", "bucket": " audit-photos ", "folder": " /audits/2027/ ", "keyId": " AN-ID ", "secret": " a-secret/+= "}, "cleaned": {"name": "Photos", "endpoint": "https://s3.eu-central-1.amazonaws.com", "region": "eu-central-1", "bucket": "audit-photos", "folder": "audits/2027", "keyId": "AN-ID", "secret": "a-secret/+="}, "want": {}},
+      {"name": "an endpoint without https", "change": {"endpoint": "s3.eu-central-1.amazonaws.com"}, "cleaned": {"endpoint": "https://s3.eu-central-1.amazonaws.com"}, "want": {}},
+      {"name": "a bucket with the EU as its jurisdiction", "change": {"provider": "cloudflare", "endpoint": "https://0a1b.eu.r2.cloudflarestorage.com", "region": "auto"}, "cleaned": {}, "want": {}},
+      {"name": "nothing but the provider", "change": {"name": "", "endpoint": "", "region": "", "bucket": "", "keyId": "", "secret": ""}, "cleaned": {}, "want": {"endpoint": "Type the endpoint.", "region": "Type the region.", "bucket": "Type the name of the bucket.", "keyId": "Type the key ID.", "secret": "Type the secret key."}},
+      {"name": "a secret that is saved already", "change": {"secret": ""}, "saved": true, "cleaned": {}, "want": {}},
+      {"name": "another secret than the one that is saved", "change": {"secret": "another"}, "saved": true, "cleaned": {}, "want": {}},
+      {"name": "a provider that is not in the list", "change": {"provider": "elsewhere"}, "cleaned": {}, "want": {"provider": "Choose the provider."}},
+      {"name": "the folder on this computer, which is not added", "change": {"provider": "local"}, "cleaned": {}, "want": {"provider": "Choose the provider."}},
+      {"name": "no encryption to another computer", "change": {"endpoint": "http://s3.example.com"}, "cleaned": {}, "want": {"endpoint": "Use https. Without encryption only a storage on this computer can be used."}},
+      {"name": "no encryption to an address that only begins like this computer", "change": {"endpoint": "http://127.0.0.1.example.com"}, "cleaned": {}, "want": {"endpoint": "Use https. Without encryption only a storage on this computer can be used."}},
+      {"name": "no encryption to localhost and its port", "change": {"provider": "minio", "endpoint": "http://localhost:9000"}, "cleaned": {}, "want": {}},
+      {"name": "no encryption to 127.0.0.1", "change": {"provider": "minio", "endpoint": "http://127.0.0.1:9000/"}, "cleaned": {"endpoint": "http://127.0.0.1:9000"}, "want": {}},
+      {"name": "no encryption to ::1", "change": {"provider": "minio", "endpoint": "http://[::1]:9000"}, "cleaned": {}, "want": {}},
+      {"name": "a port that does not exist", "change": {"endpoint": "https://s3.example.com:70000"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "an endpoint with a path", "change": {"endpoint": "https://s3.example.com/audit-photos"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "an endpoint with a name and a password", "change": {"endpoint": "https://name:word@s3.example.com"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "an endpoint with a question mark", "change": {"endpoint": "https://s3.example.com?a=b"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "another kind of address", "change": {"endpoint": "ftp://s3.example.com"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "a pattern that was not filled in", "change": {"endpoint": "https://<account id>.r2.cloudflarestorage.com"}, "cleaned": {}, "want": {"endpoint": "Type only the address, like https://s3.example.com."}},
+      {"name": "the bucket at the start of the endpoint", "change": {"endpoint": "https://audit-photos.s3.eu-central-1.amazonaws.com"}, "cleaned": {}, "want": {"endpoint": "Leave the bucket name out of the endpoint."}},
+      {"name": "a region with a space", "change": {"region": "EU (Frankfurt)"}, "cleaned": {}, "want": {"region": "Type the region as the provider writes it, like eu-central-1."}},
+      {"name": "the region auto", "change": {"provider": "cloudflare", "endpoint": "https://0a1b2c.r2.cloudflarestorage.com", "region": "auto"}, "cleaned": {}, "want": {}},
+      {"name": "a bucket name that is too short", "change": {"bucket": "ab"}, "cleaned": {}, "want": {"bucket": "Type the name of the bucket as the provider shows it."}},
+      {"name": "a bucket name with a slash", "change": {"bucket": "audit/photos"}, "cleaned": {}, "want": {"bucket": "Type the name of the bucket as the provider shows it."}},
+      {"name": "a bucket name with a dot", "change": {"bucket": "audit.photos"}, "cleaned": {}, "want": {"bucket": "Turn on path style for a bucket with a dot in its name."}},
+      {"name": "a bucket name with a dot and path style", "change": {"bucket": "audit.photos", "pathStyle": true}, "cleaned": {}, "want": {}},
+      {"name": "a folder that leads out", "change": {"folder": "audits/../other"}, "cleaned": {}, "want": {"folder": "Use letters, digits, dots, hyphens and underscores, with / between folders."}},
+      {"name": "a folder with a space", "change": {"folder": "my audits"}, "cleaned": {}, "want": {"folder": "Use letters, digits, dots, hyphens and underscores, with / between folders."}},
+      {"name": "a folder in a folder", "change": {"folder": "2027/Audits_v1.0"}, "cleaned": {}, "want": {}},
+      {"name": "a key ID with a space", "change": {"keyId": "AN ID"}, "cleaned": {}, "want": {"keyId": "Type the key ID as the provider shows it, without spaces."}},
+      {"name": "a secret on two lines", "change": {"secret": "a\nsecret"}, "cleaned": {}, "want": {"secret": "Type the secret key as the provider shows it, without spaces."}},
+      {"name": "a name of 100 characters", "change": {"name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}, "cleaned": {}, "want": {}},
+      {"name": "a name of 101 characters", "change": {"name": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}, "cleaned": {}, "want": {"name": "Use 100 characters or fewer."}}
+    ]
+  }
+]

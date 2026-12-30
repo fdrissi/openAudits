@@ -1,0 +1,10 @@
+[
+  {"text": "[checklist], [site], [date]: [score]", "values": {"checklist": "Food safety", "site": "Harbour Street", "date": "2027-01-12", "score": 87, "person": "Amara Osei"}, "want": "Food safety, Harbour Street, 12 January 2027: 87%"},
+  {"text": "Hello,\n[person] and [person]", "values": {"checklist": "", "site": "", "date": "2027-01-02", "score": 0, "person": "Amara Osei"}, "want": "Hello,\nAmara Osei and Amara Osei"},
+  {"text": "[score]", "values": {"checklist": "", "site": "", "date": "2027-01-02", "score": 0, "person": ""}, "want": "0%"},
+  {"text": "[score]", "values": {"checklist": "", "site": "", "date": "2027-01-02", "score": null, "person": ""}, "want": "No score"},
+  {"text": "[date]", "values": {"checklist": "", "site": "", "date": "2028-02-29", "score": null, "person": ""}, "want": "29 February 2028"},
+  {"text": "Nothing to fill in", "values": {"checklist": "", "site": "", "date": "2027-01-02", "score": null, "person": ""}, "want": "Nothing to fill in"},
+  {"text": "[Site] [other] [site [site]]", "values": {"checklist": "", "site": "Mill Road", "date": "2027-01-02", "score": null, "person": ""}, "want": "[Site] [other] [site Mill Road]"},
+  {"text": "[checklist], [site]", "values": {"checklist": "[site]", "site": "$& $1 \\1 %s", "date": "2027-01-02", "score": null, "person": ""}, "want": "[site], $& $1 \\1 %s"}
+]

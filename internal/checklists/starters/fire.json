@@ -1,0 +1,54 @@
+{
+  "name": "Fire safety",
+  "about": "For a building where people work or visit, such as a shop, an office or a restaurant.",
+  "sections": [
+    {
+      "name": "Ways out",
+      "questions": [
+        {"text": "Are all ways out clear from end to end?", "critical": true, "photo": true, "action": "Clear the way out now and keep it clear."},
+        {"text": "Do all exit doors open easily and without a key?", "critical": true, "comment": true},
+        {"text": "Are the exit signs easy to see?", "photo": true},
+        {"text": "Can people walk away safely once they are outside?", "help": "Look at the other side of each exit, too: steps, bins, parked cars and locked gates."},
+        {"text": "Do the emergency lights come on when they are tested?", "comment": true}
+      ]
+    },
+    {
+      "name": "Fire doors",
+      "questions": [
+        {"text": "Do fire doors close fully on their own?", "photo": true, "help": "Open each door halfway and let it go."},
+        {"text": "Are fire doors kept shut and not held open?", "photo": true},
+        {"text": "Are the frames, the glass and the seals of fire doors whole?", "photo": true, "comment": true}
+      ]
+    },
+    {
+      "name": "Alarm and equipment",
+      "questions": [
+        {"text": "Was the fire alarm tested in the last week?", "answers": "yesna", "action": "Test the fire alarm and write down the result."},
+        {"text": "When was the last test of the fire alarm?", "type": "date", "optional": true, "onlyIf": {"question": "Was the fire alarm tested in the last week?", "is": true, "answer": "No"}},
+        {"text": "Is the alarm panel free of faults?", "comment": true},
+        {"text": "Are extinguishers in their place and easy to reach?", "photo": true},
+        {"text": "Do extinguishers look full, with the pin in place?", "comment": true},
+        {"text": "Is the date for the next service of each extinguisher still to come?", "comment": true},
+        {"text": "Is there a fire blanket where people cook?"}
+      ]
+    },
+    {
+      "name": "What can start a fire",
+      "questions": [
+        {"text": "Are plugs, sockets and cables whole?", "photo": true, "action": "Take the damaged plug, socket or cable out of use and get it repaired."},
+        {"text": "Is rubbish kept away from heaters and from the walls of the building?"},
+        {"text": "Are things that burn easily stored away from heat?", "comment": true},
+        {"text": "Are heaters, hoods and vents clean and not covered?"}
+      ]
+    },
+    {
+      "name": "People",
+      "questions": [
+        {"text": "Do the people on shift know what to do when the alarm sounds?", "comment": true, "help": "Ask one person which way out they would take and where everybody meets."},
+        {"text": "Is it clear who helps people that cannot leave by themselves?", "comment": true},
+        {"text": "When was the last fire drill?", "type": "date", "optional": true},
+        {"text": "Is there anything else to note?", "type": "text", "optional": true}
+      ]
+    }
+  ]
+}

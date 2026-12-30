@@ -1,0 +1,31 @@
+[
+  {
+    "content": {"sections": [{"id": "s", "groups": [{"id": "g", "questions": [
+      {"id": "must", "type": "buttons", "required": true, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "may", "type": "buttons", "required": false, "active": true, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "off", "type": "buttons", "required": true, "active": false, "weight": 1, "answers": [{"id": "pass", "score": 100, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": false, "photoRequired": false, "failsAudit": false}, {"id": "na", "score": null, "countsAsFailed": false, "commentRequired": false, "photoRequired": false, "failsAudit": false}], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "words", "type": "text", "required": true, "active": true, "weight": 1, "answers": [], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "size", "type": "number", "required": true, "active": true, "weight": 1, "answers": [], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}}
+    ]}]}]},
+    "cases": [
+      {"name": "nothing answered", "answers": {}, "actions": [], "photos": [], "want": [{"questionId": "must", "need": "answer"}, {"questionId": "words", "need": "answer"}, {"questionId": "size", "need": "answer"}]},
+      {"name": "a cleared answer is missing again", "answers": {"must": {"value": null, "comment": ""}, "words": {"value": null, "comment": ""}, "size": {"value": null, "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "must", "need": "answer"}, {"questionId": "words", "need": "answer"}, {"questionId": "size", "need": "answer"}]},
+      {"name": "blanks are not an answer", "answers": {"must": {"value": "pass", "comment": ""}, "words": {"value": " \t\r\n ", "comment": ""}, "size": {"value": 0, "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "words", "need": "answer"}]},
+      {"name": "a comment is not an answer", "answers": {"must": {"value": null, "comment": "Looks fine"}, "words": {"value": "x", "comment": ""}, "size": {"value": 1, "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "must", "need": "answer"}]},
+      {"name": "everything answered", "answers": {"must": {"value": "na", "comment": ""}, "words": {"value": "x", "comment": ""}, "size": {"value": 0, "comment": ""}}, "actions": [], "photos": [], "want": []},
+      {"name": "a question that is not active asks for nothing, whatever is there", "answers": {"must": {"value": "pass", "comment": ""}, "words": {"value": "x", "comment": ""}, "size": {"value": 1, "comment": ""}, "off": {"value": "gone", "comment": ""}}, "actions": [], "photos": [], "want": []}
+    ]
+  },
+  {
+    "content": {"sections": [{"id": "s", "groups": [{"id": "g", "questions": [
+      {"id": "photo", "type": "photo", "required": true, "active": true, "weight": 1, "answers": [], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}},
+      {"id": "optional", "type": "photo", "required": false, "active": true, "weight": 1, "answers": [], "min": null, "max": null, "action": {"on": false, "required": false, "answerIds": []}}
+    ]}]}]},
+    "cases": [
+      {"name": "a photo that must be there", "answers": {}, "actions": [], "photos": [], "want": [{"questionId": "photo", "need": "photo"}]},
+      {"name": "the photo is there", "answers": {"photo": {"value": "019b6700-0000-7000-8000-000000000001", "comment": ""}}, "actions": [], "photos": ["photo"], "want": []},
+      {"name": "the answer names a photo that is not there", "answers": {"photo": {"value": "019b6700-0000-7000-8000-000000000001", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "photo", "need": "photo"}]},
+      {"name": "a number is no photo", "answers": {"photo": {"value": 5, "comment": ""}}, "actions": [], "photos": ["photo"], "want": [{"questionId": "photo", "need": "other_answer"}]}
+    ]
+  }
+]

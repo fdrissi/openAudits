@@ -1,0 +1,45 @@
+[
+  {
+    "content": {"sections": [
+      {"id": "s1", "groups": [
+        {"questions": [
+          {"id": "q1", "type": "buttons", "active": true, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]},
+          {"id": "q2", "type": "buttons", "active": false, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": true}, {"id": "na", "name": "N/A", "score": null}]}
+        ]}
+      ]},
+      {"id": "s2", "groups": [
+        {"questions": [
+          {"id": "q3", "type": "buttons", "active": false, "weight": 1, "answers": [{"id": "pass", "name": "Pass", "score": 100}, {"id": "fail", "name": "Fail", "score": 0, "countsAsFailed": true, "failsAudit": false}, {"id": "na", "name": "N/A", "score": null}]}
+        ]}
+      ]}
+    ]},
+    "cases": [
+      {
+        "name": "inactive questions are not counted, answered or not",
+        "answers": {"q1": "pass", "q2": "fail", "q3": "fail"},
+        "want": {"score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": []}
+        ]}
+      },
+      {
+        "name": "inactive questions are not unanswered",
+        "answers": {},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": []},
+          {"id": "s2", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": []}
+        ]}
+      }
+    ]
+  },
+  {
+    "content": {"sections": []},
+    "cases": [
+      {
+        "name": "a checklist with no sections",
+        "answers": {},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 0, "critical": [], "sections": []}
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "content": {"sections": [
+      {"id": "s1", "groups": [
+        {"questions": [
+          {"id": "range", "type": "number", "active": true, "weight": 1, "min": 0, "max": 5},
+          {"id": "max", "type": "temperature", "active": true, "weight": 1, "min": null, "max": -18},
+          {"id": "min", "type": "temperature", "active": true, "weight": 1, "min": 63, "max": null},
+          {"id": "free", "type": "number", "active": true, "weight": 1, "min": null, "max": null}
+        ]}
+      ]}
+    ]},
+    "cases": [
+      {
+        "name": "a number exactly on each limit is inside",
+        "answers": {"range": 0, "max": -18, "min": 63},
+        "want": {"score": 100, "result": "passed", "passed": 3, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 3, "failed": 0, "notApplicable": 0, "unanswered": 1, "critical": []}
+        ]}
+      },
+      {
+        "name": "a number exactly on the upper limit is inside",
+        "answers": {"range": 5},
+        "want": {"score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": [], "sections": [
+          {"id": "s1", "score": 100, "result": "passed", "passed": 1, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": []}
+        ]}
+      },
+      {
+        "name": "a number just outside each limit fails",
+        "answers": {"range": 5.1, "max": -17.9, "min": 62.9},
+        "want": {"score": 0, "result": "passed", "passed": 0, "failed": 3, "notApplicable": 0, "unanswered": 1, "critical": [], "sections": [
+          {"id": "s1", "score": 0, "result": "passed", "passed": 0, "failed": 3, "notApplicable": 0, "unanswered": 1, "critical": []}
+        ]}
+      },
+      {
+        "name": "a number just under the lower limit fails",
+        "answers": {"range": -0.1},
+        "want": {"score": 0, "result": "passed", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 3, "critical": [], "sections": [
+          {"id": "s1", "score": 0, "result": "passed", "passed": 0, "failed": 1, "notApplicable": 0, "unanswered": 3, "critical": []}
+        ]}
+      },
+      {
+        "name": "a number without limits is answered but has no score",
+        "answers": {"free": 12.5},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 3, "critical": []}
+        ]}
+      },
+      {
+        "name": "a number sent as text counts as unanswered",
+        "answers": {"range": "3", "max": "", "min": null},
+        "want": {"score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 4, "critical": [], "sections": [
+          {"id": "s1", "score": null, "result": "none", "passed": 0, "failed": 0, "notApplicable": 0, "unanswered": 4, "critical": []}
+        ]}
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "content": {"sections": [
+      {"id": "s", "groups": [{"id": "g", "questions": [
+        {"id": "fridge", "type": "buttons", "active": true, "weight": 1, "required": true, "action": {"on": false, "required": false, "answerIds": []}, "answers": [{"id": "pass", "score": 100}, {"id": "fail", "score": 0, "countsAsFailed": true}]},
+        {"id": "why", "type": "text", "active": true, "weight": 1, "required": true, "action": {"on": false, "required": false, "answerIds": []}, "photoRequired": true, "showIf": {"questionId": "fridge", "is": true, "answerId": "fail"}, "answers": []},
+        {"id": "door", "type": "buttons", "active": true, "weight": 1, "required": true, "action": {"on": true, "required": true, "answerIds": ["fail"]}, "showIf": {"questionId": "fridge", "is": true, "answerId": "fail"}, "answers": [{"id": "pass", "score": 100}, {"id": "fail", "score": 0, "countsAsFailed": true, "commentRequired": true, "photoRequired": true}]},
+        {"id": "seal", "type": "photo", "active": true, "weight": 1, "required": true, "action": {"on": false, "required": false, "answerIds": []}, "showIf": {"questionId": "door", "is": false, "answerId": "pass"}, "answers": []}
+      ]}]}
+    ]},
+    "cases": [
+      {"name": "hidden questions ask for nothing", "answers": {}, "actions": [], "photos": [], "want": [{"questionId": "fridge", "need": "answer"}]},
+      {"name": "a rule that fits brings them in", "answers": {"fridge": {"value": "fail", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "why", "need": "answer"}, {"questionId": "door", "need": "answer"}]},
+      {"name": "what a shown answer asks for, and a photo with any answer", "answers": {"fridge": {"value": "fail", "comment": ""}, "why": {"value": "Seal is worn", "comment": ""}, "door": {"value": "fail", "comment": ""}}, "actions": [], "photos": [], "want": [{"questionId": "why", "need": "photo"}, {"questionId": "door", "need": "comment"}, {"questionId": "door", "need": "photo"}, {"questionId": "door", "need": "action"}, {"questionId": "seal", "need": "photo"}]},
+      {"name": "the earlier answer changed back: what was filled in is not looked at", "answers": {"fridge": {"value": "pass", "comment": ""}, "why": {"value": 5, "comment": ""}, "door": {"value": "fail", "comment": ""}}, "actions": [], "photos": [], "want": []},
+      {"name": "the photo is there", "answers": {"fridge": {"value": "fail", "comment": ""}, "why": {"value": "Seal is worn", "comment": ""}, "door": {"value": "pass", "comment": ""}}, "actions": [], "photos": ["why"], "want": []}
+    ]
+  }
+]
