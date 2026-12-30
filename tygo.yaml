@@ -1,0 +1,5 @@
+packages:
+  - path: "audit/internal/model"
+    output_path: "web/src/api/types.ts"
+    enum_style: "union"
+    preserve_comments: "types"
